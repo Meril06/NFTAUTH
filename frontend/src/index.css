@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Light theme CSS variables */
+  --bg: theme('colors.light.bg');
+  --bg-secondary: theme('colors.light.bg-secondary');
+  --surface: theme('colors.light.surface');
+  --surface-hover: theme('colors.light.surface-hover');
+  --border: theme('colors.light.border');
+  --text-primary: theme('colors.light.text');
+  --text-secondary: theme('colors.light.text-secondary');
+  --text-muted: theme('colors.light.text-muted');
+  --glass-opacity: 0.55;
+  --glass-blur: 12px;
+}
+
+.dark {
+  /* Dark theme CSS variables */
+  --bg: theme('colors.dark.bg');
+  --bg-secondary: theme('colors.dark.bg-secondary');
+  --surface: theme('colors.dark.surface');
+  --surface-hover: theme('colors.dark.surface-hover');
+  --border: theme('colors.dark.border');
+  --text-primary: theme('colors.dark.text');
+  --text-secondary: theme('colors.dark.text-secondary');  
+  --text-muted: theme('colors.dark.text-muted');
+  --glass-opacity: 0.06;
+  --glass-blur: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-secondary) 100%);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+  color: var(--text-primary);
+}
+
+/* Glass morphism utilities */
+@layer utilities {
+  .glass {
+    background: var(--surface);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--border);
+    box-shadow: 
+      0 8px 32px 0 rgba(31, 38, 135, 0.37),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-hover:hover {
+    background: var(--surface-hover);
+    transform: translateY(-2px);
+    box-shadow: 
+      0 12px 40px 0 rgba(31, 38, 135, 0.4),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .glass-button {
+    @apply glass glass-hover rounded-xl px-6 py-3 text-sm font-medium transition-all duration-300;
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl p-6 transition-all duration-300;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, theme('colors.primary.500'), theme('colors.accent.500'));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--surface-hover);
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid theme('colors.primary.500');
+  outline-offset: 2px;
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}

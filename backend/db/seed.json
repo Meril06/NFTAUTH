@@ -1,0 +1,102 @@
+{
+  "admins": [
+    {
+      "id": "admin-1",
+      "email": "admin@credify.io",
+      "password": "$2b$10$rQZ1KZ3tZ3tZ3tZ3tZ3tZuJ7X7X7X7X7X7X7X7X7X7X7X7X7X7X7X7",
+      "name": "Demo Administrator",
+      "role": "admin",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "universities": [
+    {
+      "id": "mit-1",
+      "domain": "mit.edu",
+      "display_name": "Massachusetts Institute of Technology",
+      "contact_email": "admin@mit.edu",
+      "description": "Leading research university in technology and science",
+      "issuer_address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "is_authorized": true,
+      "api_key": "mit-api-key-demo",
+      "created_at": "2024-01-01T00:00:00Z",
+      "authorized_at": "2024-01-01T00:00:00Z",
+      "authorized_by": "admin-1"
+    },
+    {
+      "id": "stanford-1",
+      "domain": "stanford.edu",
+      "display_name": "Stanford University",
+      "contact_email": "admin@stanford.edu",
+      "description": "Private research university in California",
+      "issuer_address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "is_authorized": true,
+      "api_key": "stanford-api-key-demo",
+      "created_at": "2024-01-01T00:00:00Z",
+      "authorized_at": "2024-01-01T00:00:00Z",
+      "authorized_by": "admin-1"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert-1",
+      "token_id": "1",
+      "certificate_hash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+      "ipfs_uri": "ipfs://QmDemo1234567890abcdef",
+      "issuer_address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "recipient_address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "student_name": "Alice Johnson",
+      "student_email_hash": "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
+      "degree": "Bachelor of Computer Science",
+      "university_name": "MIT",
+      "graduation_date": "2024-01-15",
+      "student_id": "MIT2024001",
+      "transaction_hash": "0xdemo_tx_hash_1234567890abcdef",
+      "block_number": "12345678",
+      "issued_at": "2024-01-15T10:30:00Z",
+      "created_by": "admin-1"
+    },
+    {
+      "id": "cert-2",
+      "token_id": "2",
+      "certificate_hash": "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
+      "ipfs_uri": "ipfs://QmDemo0987654321fedcba",
+      "issuer_address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "recipient_address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "student_name": "Bob Smith",
+      "student_email_hash": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+      "degree": "Master of Business Administration",
+      "university_name": "Stanford University",
+      "graduation_date": "2024-01-10",
+      "student_id": "STAN2024002",
+      "transaction_hash": "0xdemo_tx_hash_0987654321fedcba",
+      "block_number": "12345679",
+      "issued_at": "2024-01-10T14:20:00Z",
+      "created_by": "admin-1"
+    }
+  ],
+  "ipfs_files": [
+    {
+      "id": "file-1",
+      "ipfs_hash": "QmDemo1234567890abcdef",
+      "original_name": "alice_johnson_certificate.pdf",
+      "file_size": 1024000,
+      "mime_type": "application/pdf",
+      "uploaded_by": "admin-1",
+      "uploaded_at": "2024-01-15T10:25:00Z",
+      "pinned": true,
+      "pinned_at": "2024-01-15T10:25:00Z"
+    },
+    {
+      "id": "file-2",
+      "ipfs_hash": "QmDemo0987654321fedcba",
+      "original_name": "bob_smith_certificate.pdf",
+      "file_size": 1156000,
+      "mime_type": "application/pdf",
+      "uploaded_by": "admin-1",
+      "uploaded_at": "2024-01-10T14:15:00Z",
+      "pinned": true,
+      "pinned_at": "2024-01-10T14:15:00Z"
+    }
+  ]
+}

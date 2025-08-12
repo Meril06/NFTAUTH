@@ -1,0 +1,26 @@
+{
+  "name": "credify-nft-credentials",
+  "version": "0.1.0",
+  "description": "Web3 NFT-based academic credentials verification system",
+  "author": "Credify Team",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run start:hardhat\" \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:frontend": "cd frontend && npm run dev",
+    "start:backend": "cd backend && npm run dev",
+    "start:hardhat": "cd contracts && npx hardhat node",
+    "build": "cd frontend && npm run build",
+    "test": "npm run test:contracts && npm run test:backend",
+    "test:contracts": "cd contracts && npm run test",
+    "test:backend": "cd backend && npm run test",
+    "lint": "cd frontend && npm run lint",
+    "deploy:local": "cd contracts && npm run deploy:localhost",
+    "seed": "./scripts/seed-demo.sh",
+    "setup": "./scripts/setup.sh",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ../contracts && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
