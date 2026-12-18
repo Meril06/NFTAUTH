@@ -1,4 +1,4 @@
-# Credify - NFT Academic Credentials
+# NFTAUTH - NFT Academic Credentials
 
 A Web3 system where authorized universities mint NFT-based academic credentials. Universities register through an admin panel, mint certificates as NFTs, and generate cryptographic hashes for students. Recruiters can verify credentials by searching with the hash.
 
